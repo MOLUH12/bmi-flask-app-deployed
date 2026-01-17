@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Calculateur d’IMC{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+
+    <!-- Titre principal -->
+    <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">
+        Calculateur d’IMC avec évaluation médicale
+    </h1>
+
+    <!-- Affichage des messages flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="mb-4 p-3 rounded bg-green-100 text-green-800">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Formulaire IMC -->
+    <form method="POST" class="space-y-4">
+        {{ form.hidden_tag() }}
+
+        <!-- Ligne : Prénom et Nom -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                {{ form.first_name.label(class="block text-gray-700 font-medium mb-1") }}
+                {{ form.first_name(class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300") }}
+                {% for error in form.first_name.errors %}
+                    <p class="text-red-500 text-sm">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div>
+                {{ form.last_name.label(class="block text-gray-700 font-medium mb-1") }}
+                {{ form.last_name(class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300") }}
+                {% for error in form.last_name.errors %}
+                    <p class="text-red-500 text-sm">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Ligne : Poids et Taille -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                {{ form.weight.label(class="block text-gray-700 font-medium mb-1") }}
+                {{ form.weight(class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300") }}
+                {% for error in form.weight.errors %}
+                    <p class="text-red-500 text-sm">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div>
+                {{ form.height.label(class="block text-gray-700 font-medium mb-1") }}
+                {{ form.height(class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300") }}
+                {% for error in form.height.errors %}
+                    <p class="text-red-500 text-sm">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Ligne : Âge et Sexe -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                {{ form.age.label(class="block text-gray-700 font-medium mb-1") }}
+                {{ form.age(class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300") }}
+                {% for error in form.age.errors %}
+                    <p class="text-red-500 text-sm">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div>
+                {{ form.gender.label(class="block text-gray-700 font-medium mb-1") }}
+                {{ form.gender(class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300") }}
+                {% for error in form.gender.errors %}
+                    <p class="text-red-500 text-sm">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Champ : Conditions médicales -->
+        <div>
+            {{ form.health_conditions.label(class="block text-gray-700 font-medium mb-1") }}
+            {{ form.health_conditions(class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300") }}
+        </div>
+
+        <!-- Bouton de soumission -->
+        <button
+            type="submit"
+            class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+        >
+            Calculer l’IMC
+        </button>
+    </form>
+
+    <!-- Historique des calculs -->
+    {% if records %}
+        <div class="mt-10">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">
+                Historique des calculs d’IMC
+            </h2>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border rounded-lg">
+                    <thead class="bg-gray-200">
+                        <tr>
+                            <th class="px-4 py-2 text-left">Date</th>
+                            <th class="px-4 py-2 text-left">Nom</th>
+                            <th class="px-4 py-2 text-left">IMC</th>
+                            <th class="px-4 py-2 text-left">Catégorie</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                            <!-- Ligne cliquable vers le détail -->
+                            <tr class="border-t hover:bg-blue-50 cursor-pointer"
+                                onclick="window.location='{{ url_for('result', record_id=record.id) }}'">
+                                <td class="px-4 py-2">{{ record.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td class="px-4 py-2">{{ record.first_name }} {{ record.last_name }}</td>
+                                <td class="px-4 py-2">{{ record.bmi }}</td>
+                                <td class="px-4 py-2">{{ record.category }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

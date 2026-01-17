@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Résultat IMC{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+
+    <!-- Titre avec nom de l'utilisateur -->
+    <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">
+        Résultat IMC pour {{ record.first_name }} {{ record.last_name }}
+    </h1>
+
+    <!-- Informations détaillées -->
+    <div class="space-y-4">
+        <p><strong>Date :</strong> {{ record.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        <p><strong>Âge :</strong> {{ record.age }}</p>
+        <p><strong>Sexe :</strong> {{ record.gender.capitalize() }}</p>
+        <p><strong>Poids :</strong> {{ record.weight }} kg</p>
+        <p><strong>Taille :</strong> {{ record.height }} m</p>
+        <p><strong>IMC :</strong> {{ record.bmi }}</p>
+        <p><strong>Catégorie :</strong> {{ record.category }}</p>
+
+        <!-- Conseils médicaux détaillés -->
+        <div class="mt-4 p-4 bg-blue-50 border-l-4 border-blue-500 rounded whitespace-pre-line">
+            <p class="font-semibold mb-2">Conseils médicaux :</p>
+            <p>{{ record.advice }}</p>
+        </div>
+
+        <!-- Conditions médicales si présentes -->
+        {% if record.health_conditions %}
+            <div class="mt-4 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+                <p class="font-semibold mb-2">Conditions médicales déclarées :</p>
+                <p>{{ record.health_conditions }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Bouton retour -->
+    <div class="mt-6 text-center">
+        <a href="{{ url_for('index') }}"
+           class="inline-block bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition">
+            Retour à l’accueil
+        </a>
+    </div>
+
+</div>
+{% endblock %}
