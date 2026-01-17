@@ -170,10 +170,12 @@ def result(record_id: int):
     )
 
 
-if __name__ == "__main__":
-    # Création des tables de la base de données si elles n'existent pas
-    with app.app_context():
-        db.create_all()
 
-    # Lancement du serveur Flask en mode développement
-    app.run(debug=True)
+# Création des tables de la base de données si elles n'existent pas
+with app.app_context():
+    db.create_all()
+
+# Exposition de l'application pour Vercel
+application = app
+
+    
