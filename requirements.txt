@@ -1,4 +1,4 @@
-Flask
-Flask-WTF
-Flask-SQLAlchemy
-gunicorn
+Flask==2.3.4
+Flask-WTF==1.1.1
+Flask-SQLAlchemy==3.0.3
+gunicorn==21.2.0
